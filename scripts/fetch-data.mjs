@@ -76,8 +76,8 @@ function mapStoreProduct(p) {
     max: range ? money(range.max_amount, minor) : null,
     short: stripTags(p.short_description).slice(0, 600),
     html: cleanHtml(p.description || ""),
-    images: (p.images || []).map((i) => ({ thumb: i.thumbnail || i.src, src: i.src, alt: decode(i.alt || "") })),
-    cats: (p.categories || []).map((c) => c.id),
+    images: (Array.isArray(p.images) ? p.images : Object.values(p.images || {})).filter((i) => i && i.src).map((i) => ({ thumb: i.thumbnail || i.src, src: i.src, alt: decode(i.alt || "") })),
+    cats: (Array.isArray(p.categories) ? p.categories : Object.values(p.categories || {})).map((c) => c.id),
     inStock: p.is_in_stock !== false,
   };
 }
