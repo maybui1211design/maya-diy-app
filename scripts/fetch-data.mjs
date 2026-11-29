@@ -13,7 +13,7 @@ async function getJSON(path, { allow404 = false } = {}) {
     try {
       const res = await fetch(url, { headers: { "User-Agent": UA, Accept: "application/json" } });
       if (allow404 && (res.status === 404 || res.status === 400)) return { data: null, res };
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      if (!res.ok) throw new Error(`HTTP ${res.status} ${(await res.text()).slice(0, 200)}`);
       return { data: await res.json(), res };
     } catch (e) {
       if (attempt === 3) throw new Error(`${url}: ${e.message}`);
@@ -22,11 +22,17 @@ async function getJSON(path, { allow404 = false } = {}) {
   }
 }
 
-async function getAll(pathBase, perPage = 100, maxPages = 20) {
+async function getAll(pathBase, perPage = 100, maxPages = 40, { keepPartial = false } = {}) {
   const out = [];
   for (let page = 1; page <= maxPages; page++) {
     const sep = pathBase.includes("?") ? "&" : "?";
-    const { data, res } = await getJSON(`${pathBase}${sep}per_page=${perPage}&page=${page}`, { allow404: true });
+    let data, res;
+    try {
+      ({ data, res } = await getJSON(`${pathBase}${sep}per_page=${perPage}&page=${page}`, { allow404: true }));
+    } catch (e) {
+      if (keepPartial && out.length) { console.log(`::warning::Dừng ở trang ${page}: ${e.message}`); break; }
+      throw e;
+    }
     if (!Array.isArray(data) || data.length === 0) break;
     out.push(...data);
     const total = Number(res.headers.get("x-wp-totalpages") || 0);
@@ -78,10 +84,10 @@ function mapStoreProduct(p) {
 
 async function fetchProducts() {
   try {
-    const list = await getAll("/wp-json/wc/store/products?orderby=date&order=desc");
+    const list = await getAll("/wp-json/wc/store/products?orderby=date&order=desc", 25, 40, { keepPartial: true });
     if (list.length) return { source: "store", items: list.map(mapStoreProduct) };
   } catch (e) {
-    console.warn("Store API lỗi, chuyển sang wp/v2/product (không có giá):", e.message);
+    console.log(`::warning::Store API lỗi, chuyển sang wp/v2/product (không có giá): ${e.message}`);
   }
   const list = await getAll("/wp-json/wp/v2/product?_embed=wp:featuredmedia");
   return {
@@ -163,7 +169,7 @@ async function main() {
   });
   await write("posts.json", { updated, items: posts.map(mapPost) });
   await write("courses.json", { updated, items: courses });
-  console.log(`Xong: ${products.items.length} sản phẩm (${products.source}), ${posts.length} bài viết, ${courses.filter((c) => c.found).length}/${courses.length} trang khóa học.`);
+  console.log(`::notice::Xong: ${products.items.length} sản phẩm (${products.source}), ${posts.length} bài viết, ${courses.filter((c) => c.found).length}/${courses.length} trang khóa học.`);
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });
