@@ -1,0 +1,60 @@
+{
+  "_ghi_chu": "File cấu hình app Maya DIY. Sửa thông tin liên hệ, banner và danh sách khóa học ở đây. Sản phẩm và bài viết được lấy tự động từ mayadiy.vn.",
+  "brand": {
+    "name": "MAYA DIY",
+    "slogan": "Khéo tay may vá",
+    "logo": "https://mayadiy.vn/wp-content/uploads/2021/10/logo_header.png"
+  },
+  "contact": {
+    "_can_xac_nhan": "Lấy từ website mayadiy.vn ngày 29/11/2026, chờ chị Anh xác nhận là kênh chính thức.",
+    "zaloPhone": "0964403786",
+    "zaloDisplay": "0964 403 786",
+    "zaloUrl": "https://zalo.me/0964403786",
+    "facebookPage": "https://www.facebook.com/mayabui.diy",
+    "messengerUrl": "https://m.me/mayabui.diy",
+    "facebookName": "Fanpage Maya DIY Studio",
+    "website": "https://mayadiy.vn",
+    "instagram": "https://www.instagram.com/maya.bui/",
+    "youtube": "https://www.youtube.com/channel/UC_bITZzpDCYmlF3ViUTzAKg",
+    "hotline": "0964 403 786",
+    "address": "Tầng 3, Số nhà 37, Ngách 173/68, Đường Hoàng Hoa Thám, Phường Ngọc Hà, Thành phố Hà Nội"
+  },
+  "banners": [
+    {
+      "eyebrow": "Maya DIY Studio · Hà Nội",
+      "title": "Khéo tay may vá",
+      "text": "Đào tạo thiết kế và may nội y, corset, bodysuit, đồ ngủ.",
+      "link": "#/khoa-hoc"
+    },
+    {
+      "eyebrow": "Phụ liệu may",
+      "title": "Phụ liệu nội y & corset",
+      "text": "Gọng, nẹp, ren, khoen, móc cài chọn lọc từ xưởng Maya.",
+      "link": "#/phu-lieu"
+    }
+  ],
+  "courses": {
+    "_can_xac_nhan": "Danh sách tạm lấy từ website. Học phí để trống sẽ hiện 'Liên hệ tư vấn'.",
+    "items": [
+      { "slug": "khoa-hoc-noi-y-co-ban", "name": "Khóa học nội y cơ bản", "mode": "Online", "fee": "", "featured": true },
+      { "slug": "khoa-hoc-thiet-ke-noi-y-nang-cao", "name": "Khóa học thiết kế nội y nâng cao", "mode": "Online", "fee": "", "featured": true },
+      { "slug": "khoa-hoc-thiet-ke-ao-lot", "name": "Khóa học thiết kế áo lót", "mode": "Online", "fee": "" },
+      { "slug": "khoa-hoc-thiet-ke-quan-lot", "name": "Khóa học thiết kế quần lót", "mode": "Online", "fee": "" },
+      { "slug": "khoa-hoc-may-noi-y-nang-cao-gia-dinh-online", "name": "Khóa học may nội y nâng cao", "mode": "Online", "fee": "" },
+      { "slug": "khoa-hoc-may-corset", "name": "Khóa học thiết kế và may corset thời trang nâng cao", "mode": "Online", "fee": "", "featured": true },
+      { "slug": "khoa-hoc-thiet-ke-va-may-do-ngu-online", "name": "Khóa học thiết kế và may đồ ngủ", "mode": "Online", "fee": "" },
+      { "slug": "khoa-hoc-online-thiet-ke-va-may-pyjama", "name": "Khóa học thiết kế và may pyjama", "mode": "Online", "fee": "" },
+      { "slug": "khoa-hoc-online-thiet-ke-va-may-do-lot-tre-em", "name": "Khóa học thiết kế và may đồ lót trẻ em", "mode": "Online", "fee": "" },
+      { "slug": "khoa-hoc-truc-tiep-noi-y-co-ban", "name": "Khóa học trực tiếp nội y cơ bản", "mode": "Trực tiếp tại studio", "fee": "", "featured": true }
+    ]
+  },
+  "library": {
+    "_ghi_chu": "Nhóm bài viết cho mục Thư viện, khớp theo tên chuyên mục trên website.",
+    "groups": [
+      { "label": "Học viên", "categories": ["Câu chuyện học viên", "Hành trình may vá của học viên Maya DIY"] },
+      { "label": "Triển lãm", "categories": ["Sự kiện & triển lãm"] },
+      { "label": "Hoạt động", "categories": ["Hoạt động Maya DIY", "Trao yêu thương", "Mini games"] },
+      { "label": "Bộ sưu tập", "categories": ["Thời trang", "Corset", "Áo ngực & quần lót", "Đồ ngủ"] }
+    ]
+  }
+}
